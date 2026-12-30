@@ -16,6 +16,7 @@ jobs:
           done
           if [ -d _proj ]; then
             find _proj -mindepth 1 -maxdepth 1 -exec cp -r {} . \;
+            rm -rf _proj
           fi
           ls -la
 
@@ -37,6 +38,9 @@ jobs:
       - name: Export APK
         run: |
           mkdir -p build
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
           godot --headless --verbose --export-debug "Android" build/JapanRacing.apk
 
       - uses: actions/upload-artifact@v4
